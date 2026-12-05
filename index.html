@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17100a"><title>NFT GARANT — Маркетплейс подарков</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#100d0a;--panel:#241910;--panel2:#302116;--line:#4a3215;--muted:#a99a8b;--text:#fffaf2;--purple:#ffb900;--blue:#f04416;--green:#80d65b;--gold:#ffc21a;--red:#ff542b;--winter:#f5d58b;--mint:#f2b64a;--festive-gold:#ffc21a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#4b2c1388 0,transparent 34%),radial-gradient(ellipse at 90% 5%,#5a270d66 0,transparent 35%),var(--bg);color:var(--text);font:14px/1.45 Inter,system-ui,-apple-system,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit;border:0}.app{max-width:520px;margin:auto;min-height:100dvh;padding:0 16px 105px}.top{display:flex;align-items:center;justify-content:space-between;padding:17px 2px 14px;position:sticky;top:0;background:#100d0aef;backdrop-filter:blur(18px);z-index:5}.brand{font-weight:950;letter-spacing:1.3px;font-size:18px}.brand b{background:linear-gradient(90deg,#c7aaff,#6c9dff);-webkit-background-clip:text;color:transparent}.topright{display:flex;gap:8px;align-items:center}.balance-chip,.avatar{background:#241910;border:1px solid #6b4818;border-radius:30px;padding:8px 11px;font-size:12px}.balance-chip b{color:#ffc21a}.avatar{width:36px;height:36px;padding:0;display:grid;place-items:center;font-weight:800}.hero{padding:20px 18px;border:1px solid #795016;border-radius:23px;background:radial-gradient(circle at 88% 18%,#ffc21a18,transparent 28%),linear-gradient(125deg,#3b2616,#24170f 54%,#4a260f);box-shadow:0 18px 55px #0008;position:relative;overflow:hidden;animation:rise .6s ease both}.hero:after{content:"✦";position:absolute;right:15px;top:-14px;font-size:110px;color:#ffffff12;animation:float 5s ease-in-out infinite}.eyebrow{color:#ffd36a;text-transform:uppercase;letter-spacing:1.5px;font-size:10px;font-weight:800}.hero h1{font-size:25px;line-height:1.15;margin:10px 0 7px;max-width:290px}.hero p{margin:0;color:#e6d6c5;font-size:12px;max-width:290px}.hero-actions{display:flex;gap:9px;margin-top:18px;flex-wrap:wrap}.btn{min-height:45px;border-radius:13px;padding:0 15px;font-weight:800;background:linear-gradient(100deg,#ffbf00,#f04416);box-shadow:0 8px 25px #7050df35;transition:transform .18s,filter .18s}.btn:active,.tile:active,.listing:active{transform:scale(.975)}.btn.ghost{background:#ffffff12;border:1px solid #ffffff2b;box-shadow:none}.btn.full{width:100%}.section-head{display:flex;justify-content:space-between;align-items:center;margin:24px 2px 12px}.section-head h2{font-size:17px;margin:0}.sub{font-size:11px;color:var(--muted)}.filters{display:flex;gap:8px;overflow:auto;padding:2px 0 12px;scrollbar-width:none}.filters button{white-space:nowrap;background:#241910;border:1px solid var(--line);padding:8px 13px;border-radius:20px;color:#bdbbd0;font-size:11px}.filters button.active{background:#49300d;border-color:#ffc21a;color:white}.field{width:100%;background:#17110d;border:1px solid #383650;color:white;border-radius:12px;padding:12px 13px;outline:none;min-height:45px}.field:focus{border-color:#ffc21a;box-shadow:0 0 0 3px #ffc21a20}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.listing{background:linear-gradient(160deg,#302116,#17110d);border:1px solid var(--line);border-radius:17px;overflow:hidden;min-width:0;transition:transform .2s,border-color .2s;animation:rise .45s ease both}.listing:hover{border-color:#6955a0;transform:translateY(-3px)}.art{height:148px;display:grid;place-items:center;font-size:56px;position:relative;background:radial-gradient(circle at 30% 25%,#80501e,#382311 55%,#17110d)}.art.a2{background:radial-gradient(circle at 70% 25%,#8b5b25,#3d2815 58%,#17110d)}.art.a3{background:radial-gradient(circle at 50% 30%,#88502d,#482716 55%,#17110d)}.art.a4{background:radial-gradient(circle at 50% 30%,#a17a32,#51351b 55%,#17110d)}.art.a5{background:radial-gradient(circle at 50% 30%,#6a7540,#35401e 55%,#17110d)}.art.a6{background:radial-gradient(circle at 50% 30%,#75603c,#3e2e1a 55%,#17110d)}
+.gift-art{display:inline-block;filter:drop-shadow(0 9px 13px #0008);animation:giftFloat 3.2s ease-in-out infinite;transform-origin:50% 65%}
+.listing:nth-child(2n) .gift-art{animation-delay:-1.1s}
+.listing:nth-child(3n) .gift-art{animation-delay:-2s}
+.art:after{content:"✦";position:absolute;right:22%;bottom:18%;font-size:15px;color:#e5d5ff;opacity:.55;animation:twinkle 2.4s ease-in-out infinite}
+@keyframes giftFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-9px) rotate(3deg)}}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:.85;transform:scale(1.25)}}.tag{position:absolute;top:9px;left:9px;background:#100d0ac9;border:1px solid #ffffff22;border-radius:20px;padding:5px 8px;font-size:9px}.heart{position:absolute;right:8px;top:7px;background:#100d0ac9;border:1px solid #ffffff22;width:29px;height:29px;border-radius:50%;font-size:15px}.heart.on{color:#ff7893}.listing-body{padding:11px}.listing-title{font-weight:800;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.creator{font-size:10px;color:var(--muted);margin-top:3px}.price-row{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:4px}.price{font-weight:900;font-size:13px}.price small{color:#ffc21a;font-weight:700}.open-card{background:#3a2817;border:1px solid #6b4818;border-radius:9px;padding:7px 9px;font-size:10px;font-weight:800}.panel,.balance-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px}.balance-card{background:linear-gradient(125deg,#352113,#21170f);border-color:#795016;box-shadow:0 14px 35px #0005}.balance-number{font-size:32px;font-weight:950;margin:8px 0}.balance-number span{color:#c5aaff}.muted{color:var(--muted)}.form-row{margin:11px 0}.form-row label{display:block;font-size:11px;color:#b6b4cb;margin:0 0 6px}.nav{position:fixed;bottom:0;left:0;right:0;z-index:8;background:#17110cf2;backdrop-filter:blur(18px);border-top:1px solid #29293d;padding:9px max(12px,calc((100vw - 500px)/2)) calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:space-around}.nav button{background:none;color:#8f8da7;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:58px}.nav button span{font-size:19px}.nav button.active{color:#ffc21a}.screen{display:none}.screen.active{display:block;animation:fade .25s ease}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.list-row{padding:12px 0;border-bottom:1px solid #29293d}.list-row:last-child{border:0}.pill{font-size:10px;padding:5px 8px;border-radius:20px;background:#3a2817;color:#ffd36a}.notice{font-size:11px;color:#aaa8c0;line-height:1.5;margin-top:12px}.toast{position:fixed;z-index:20;bottom:90px;left:50%;transform:translateX(-50%);background:#25243a;border:1px solid #575070;border-radius:12px;padding:11px 15px;max-width:90%;display:none;box-shadow:0 10px 30px #0008}.empty{text-align:center;padding:28px 10px;color:var(--muted)}.modal{position:fixed;inset:0;background:#000b;z-index:15;display:none;align-items:flex-end;justify-content:center;backdrop-filter:blur(5px)}.modal.show{display:flex}.sheet{width:min(520px,100%);background:#21170f;border:1px solid #38364f;border-radius:23px 23px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom));max-height:88dvh;overflow:auto;animation:sheet .25s ease}.sheet .art{height:190px;border-radius:15px;margin-bottom:16px}.admin-lock{background:#201c36;border:1px solid #57447e;border-radius:12px;padding:12px;font-size:11px;color:#c9baff}.danger{background:#482333}.smallbtn{padding:8px 10px;border-radius:9px;background:#28253e;font-size:10px}.divider{height:1px;background:#29293d;margin:14px 0}.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.tile{padding:14px;background:linear-gradient(145deg,#302116,#1b130d);border:1px solid #36324f;border-radius:15px;text-align:left;transition:.2s}.tile b{display:block;font-size:14px;margin:8px 0 3px}.tile small{color:var(--muted);font-size:10px}.tile .ico{font-size:24px}.package{padding:13px;border:1px solid #37334e;border-radius:13px;background:#241910;margin:9px 0}.package.selected{border-color:#ffc21a;background:#39250c}.price-big{font-size:18px;font-weight:900;color:#ffc21a}.status{font-size:10px;color:var(--gold)}@keyframes rise{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}@keyframes fade{from{opacity:.4}to{opacity:1}}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(9px)}}@keyframes sheet{from{transform:translateY(30px);opacity:.5}to{transform:translateY(0);opacity:1}}
+@media(min-width:520px){.app{padding-left:20px;padding-right:20px}.art{height:165px}}
+
+/* New Year seasonal layer */
+.snow-layer{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden;opacity:.58}
+.snowflake{position:absolute;top:-18px;color:#e8f7ff;text-shadow:0 0 10px #9cddff;animation:snowfall linear infinite}
+.snowflake:nth-child(1){left:7%;animation-duration:13s;font-size:10px}
+.snowflake:nth-child(2){left:19%;animation-duration:17s;animation-delay:-5s;font-size:7px}
+.snowflake:nth-child(3){left:34%;animation-duration:15s;animation-delay:-9s;font-size:12px}
+.snowflake:nth-child(4){left:51%;animation-duration:19s;animation-delay:-3s;font-size:8px}
+.snowflake:nth-child(5){left:68%;animation-duration:14s;animation-delay:-7s;font-size:11px}
+.snowflake:nth-child(6){left:83%;animation-duration:18s;animation-delay:-11s;font-size:8px}
+.snowflake:nth-child(7){left:94%;animation-duration:16s;animation-delay:-2s;font-size:12px}
+.newyear-ribbon{display:inline-flex;align-items:center;gap:6px;border:1px solid #ffc21a66;background:#ffbf0012;color:#ffd36a;border-radius:30px;padding:6px 10px;font-size:9px;font-weight:900;letter-spacing:1.2px;margin-bottom:7px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#e9faff,#b9e8ff,#f5d99b);-webkit-background-clip:text;color:transparent}
+.hero:before{content:"❄";position:absolute;right:22px;top:65px;font-size:34px;color:#ffd36a8a;animation:slowSpin 12s linear infinite}
+.hero:after{content:"✦";color:#e7f7ff22}
+.btn{background:linear-gradient(105deg,#ffc400,#ff4b1b);box-shadow:0 8px 25px #ff8b1735;color:#1b1008}
+.balance-card{background:radial-gradient(circle at 90% 10%,#b9e8ff20,transparent 35%),linear-gradient(125deg,#163748,#27214e);border-color:#527b91}
+.pill{background:#1b3341;color:#c8edff}
+@keyframes snowfall{0%{transform:translate3d(0,-5vh,0) rotate(0);opacity:0}10%{opacity:.85}90%{opacity:.8}100%{transform:translate3d(35px,110vh,0) rotate(260deg);opacity:0}}
+@keyframes slowSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.snowflake,.hero:before{animation:none!important}}
+
+.demo-mark{position:absolute;left:10px;bottom:10px;font-size:9px;letter-spacing:1.1px;font-weight:900;color:#ffe09a;background:#21160dcc;border:1px solid #9b6b1d;border-radius:20px;padding:4px 8px;backdrop-filter:blur(8px)}
+.demo-disclaimer{font-size:11px;line-height:1.45;border-left:2px solid #ffc21a;padding-left:9px}
+.listing{position:relative;isolation:isolate}
+.listing:before{content:"";position:absolute;inset:0;border-radius:17px;padding:1px;background:linear-gradient(135deg,#ffc21a66,transparent 40%,#f04a1766);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.5;z-index:1}
+.listing:hover{border-color:#ffc21a;box-shadow:0 12px 30px #0008,0 0 18px #ffc21a16}
+.art{overflow:hidden;background-size:180% 180%;animation:artGlow 8s ease-in-out infinite alternate}
+.art:before{content:"";position:absolute;inset:-60%;background:linear-gradient(115deg,transparent 42%,#fff2 50%,transparent 58%);transform:translateX(-60%) rotate(12deg);animation:artShine 5s ease-in-out infinite;pointer-events:none}
+.gift-art{position:relative;z-index:1;font-size:64px;filter:drop-shadow(0 10px 14px #0009);animation:giftFloat 3.2s ease-in-out infinite, giftPulse 4.5s ease-in-out infinite}
+.art:after{content:"✦";position:absolute;right:22%;bottom:18%;font-size:15px;color:#ffe4a4;opacity:.55;animation:twinkle 2.4s ease-in-out infinite}
+@keyframes artGlow{0%{background-position:0% 40%}100%{background-position:100% 60%}}
+@keyframes artShine{0%,55%{transform:translateX(-85%) rotate(12deg)}85%,100%{transform:translateX(85%) rotate(12deg)}}
+@keyframes giftPulse{0%,100%{filter:drop-shadow(0 8px 12px #0008) saturate(1)}50%{filter:drop-shadow(0 10px 19px #ffc21a55) saturate(1.18)}}
+@media(prefers-reduced-motion:reduce){.art,.art:before,.gift-art,.art:after,.listing{animation:none!important;transition:none!important}}
+\n</style></head>
+<body><div class="snow-layer" aria-hidden="true"><span class="snowflake">✦</span><span class="snowflake">❄</span><span class="snowflake">·</span><span class="snowflake">❅</span><span class="snowflake">✧</span><span class="snowflake">❄</span><span class="snowflake">·</span></div><main class="app">
+<header class="top"><div class="brand" id="brandSecret" title="NFT GARANT">NFT <b>GARANT</b></div><div class="topright"><div class="balance-chip">⭐ <b id="topBalance">0</b></div><div class="avatar" id="avatar">U</div></div></header>
+
+<section id="market" class="screen active">
+ <div class="hero"><div class="newyear-ribbon">❄ НОВОГОДНИЙ ВЫПУСК · 2027 ✦</div><div class="eyebrow">МАРКЕТПЛЕЙС NFT GARANT</div><h1>Новогодние чудеса <em>Telegram Gifts</em></h1><p>Атмосфера праздника, редкие подарки и мир премиальных коллекционных предметов.</p><div class="hero-actions"><button class="btn" onclick="scrollMarket()">Открыть маркетплейс</button><button class="btn ghost" onclick="go('wallet')">＋ Пополнить баланс</button></div></div>
+ <div class="section-head"><h2>Маркетплейс</h2><span class="sub" id="resultCount">6 объявлений</span></div>
+ <input class="field" id="search" placeholder="🔎 Поиск подарка или коллекции..." oninput="renderMarket()">
+ <div class="filters" id="filters"><button class="active" data-cat="Все">Все</button><button data-cat="Лимитированные">Лимитированные</button><button data-cat="Редкие">Редкие</button><button data-cat="Обычные">Обычные</button><button data-cat="Новые">Новые</button></div>
+ <div class="grid" id="marketGrid"></div>
+ <div class="notice">Цены объявлений подтверждает продавец. Покупка и передача NFT выполняются только после подтверждения через бота/сервер.</div>
+</section>
+
+<section id="wallet" class="screen">
+ <div class="section-head"><h2>Кошелёк</h2><span class="pill">Счёт</span></div>
+ <div class="balance-card"><div class="muted">Баланс Telegram Stars</div><div class="balance-number">⭐ <span id="bigBalance">0</span></div><div class="row"><span class="muted" style="font-size:11px">Эквивалент в TON (стоимость Stars)</span><b id="tonEquivalent">0 TON</b></div><div class="row" style="margin-top:5px"><span class="muted" style="font-size:11px">Промобаланс TON</span><b>💎 <span id="tonBalance">0</span> TON</b></div><div class="row" style="margin-top:5px"><span class="muted" style="font-size:11px">Эквивалент в сумах</span><b id="uzsEquivalent">0 сум</b></div></div>
+ <div class="section-head"><h2>Пополнить баланс</h2><span class="sub">Выберите способ пополнения</span></div>
+ <div class="tiles">
+  <button class="tile" onclick="openTopup('stars')"><span class="ico">⭐</span><b>Stars</b><small>Пакеты Telegram Stars</small></button>
+  <button class="tile" onclick="openTopup('ton')"><span class="ico">💎</span><b>TON</b><small>Пополнение через TON</small></button>
+  <button class="tile" onclick="openTopup('gram')"><span class="ico">🪙</span><b>Gram</b><small>Заявка через Gram</small></button>
+  <button class="tile" onclick="go('withdraw')"><span class="ico">↗</span><b>Вывод средств</b><small>Подключение аккаунта и заявка</small></button>
+ </div>
+ <div class="panel"><h3 style="margin:0 0 10px">Тарифы</h3>
+  <div class="list-row row"><span>100 Telegram Stars</span><b>25 000 сум</b></div>
+  <div class="list-row row"><span>1 TON</span><b>13 000 сум</b></div>
+  <div class="list-row row"><span>Gram</span><b>После подтверждения администратора</b></div>
+  <p class="notice">Указаны заданные вами стартовые тарифы. Итоговый курс и условия заказа должны быть подтверждены до оплаты.</p>
+ </div>
+ <div class="panel"><h3 style="margin:0 0 8px">История операций</h3><div id="walletHistory" class="muted">Операций пока нет.</div></div>
+</section>
+
+<section id="withdraw" class="screen">
+ <div class="section-head"><h2>Вывод средств</h2><span class="pill">Подключение аккаунта</span></div>
+ <div class="panel">
+  <div class="row"><div><b>Аккаунт Telegram</b><div class="muted" style="font-size:11px" id="accountState">Пока не подключён</div></div><span class="ico">🔐</span></div>
+  <button class="btn full" style="margin-top:14px" onclick="connectAccount()">Подключить аккаунт Telegram</button>
+  <div class="notice">Аккаунт проверяется через сессию Telegram Mini App. Никогда не вводите код входа, пароль или код двухфакторной аутентификации.</div>
+ </div>
+ <div class="panel"><h3 style="margin:0 0 10px">Заявка на вывод</h3>
+  <div class="form-row"><label>Тип актива</label><select class="field" id="withdrawType"><option>Telegram Stars</option><option>TON</option><option>Gram</option></select></div>
+  <div class="form-row"><label>Количество</label><input class="field" id="withdrawAmount" type="number" min="1" placeholder="Введите количество"></div>
+  <div class="form-row"><label>Username получателя или адрес кошелька</label><input class="field" id="withdrawTarget" placeholder="@username или адрес кошелька"></div>
+  <button class="btn full" onclick="submitWithdraw()">Отправить заявку на вывод</button>
+  <div class="notice">Принятие заявки не означает, что выплата выполнена. Выплата отдельно подтверждается оператором/администратором.</div>
+ </div>
+ <div class="panel"><h3 style="margin:0 0 8px">Мои заявки</h3><div id="withdrawHistory" class="muted">Заявок пока нет.</div></div>
+</section>
+
+<section id="sell" class="screen">
+ <div class="section-head"><h2>Продать подарок</h2><span class="pill">Кабинет продавца</span></div>
+ <div class="panel"><h3 style="margin:0 0 7px">Новая заявка на продажу</h3>
+ <div class="form-row"><label>Название подарка</label><input class="field" id="giftName" placeholder="Например: Plush Pepe"></div>
+ <div class="form-row"><label>Тип цены</label><select class="field" id="priceType"><option>TON</option><option>Telegram Stars</option><option>Gram</option></select></div>
+ <div class="form-row"><label>Желаемая цена</label><input class="field" id="giftPrice" type="number" min="1" placeholder="Цена"></div>
+ <div class="form-row"><label>Ссылка на подарок / NFT</label><input class="field" id="giftLink" type="text" inputmode="url" placeholder="https://t.me/... yoki t.me/..."><small class="muted">Также принимаются ссылки Telegram t.me.</small></div>
+ <div class="form-row"><label>Дополнительная информация</label><textarea class="field" id="giftNote" rows="3" placeholder="Кратко опишите подарок..."></textarea></div>
+ <button class="btn full" onclick="submitListing()">Отправить заявку на продажу</button>
+ </div><div class="panel"><h3 style="margin:0 0 8px">Мои объявления</h3><div id="myListings" class="muted">Объявлений пока нет.</div></div>
+</section>
+
+<section id="promo" class="screen">
+ <div class="section-head"><h2>Промокод</h2><span class="pill">Бонусы</span></div>
+ <div class="panel"><div class="muted">Бонус по промокоду сразу зачисляется на основной баланс Stars или TON.</div></div>
+ <div class="panel"><h3 style="margin:0 0 8px">Активировать промокод</h3><input class="field" id="promoCode" placeholder="PROMO-KOD"><button class="btn full" style="margin-top:10px" onclick="redeem()">Получить бонус</button></div>
+ <div class="panel"><h3 style="margin:0 0 8px">История бонусов</h3><div id="bonusHistory" class="muted">Истории пока нет.</div></div>
+</section>
+
+<section id="profile" class="screen">
+ <div class="section-head"><h2>Профиль</h2><span class="pill">NFT Garant</span></div>
+ <div class="panel"><div class="row"><div><div class="muted">Пользователь Telegram</div><b id="profileName">Пользователь</b></div><div class="avatar" id="profileAvatar">U</div></div><div class="divider"></div><div class="row"><span class="muted">Баланс Stars</span><b>⭐ <span id="profileBalance">0</span></b></div><div class="row" style="margin-top:13px"><span class="muted">ID Telegram</span><span id="profileId" class="sub">—</span></div><button class="btn ghost full" style="margin-top:15px" onclick="go('wallet')">Управление кошельком</button></div>
+ <div class="panel"><h3 style="margin:0 0 8px">Безопасность</h3><p class="notice">NFT Garant никогда не запрашивает код входа Telegram, пароль или код 2FA. Используйте только проверенные официальные платёжные адреса.</p></div>
+</section>
+
+<section id="admin" class="screen">
+ <div class="section-head"><h2>Панель администратора</h2><span class="pill">Управление</span></div>
+ <div class="panel"><div id="adminLogin"><div class="form-row"><label>PIN администратора</label><input class="field" id="adminPin" type="password" placeholder="PIN администратора"></div><button class="btn full" onclick="adminSignIn()">Войти</button></div>
+ <div id="adminDash" style="display:none"><p class="notice">Локальный режим: данные сохраняются только в этом браузере. Для общей базы, проверки Telegram initData и реальных платежей требуется сервер.</p>
+ <h3>Создание промокода</h3><div class="form-row"><label>Тип бонуса</label><select class="field" id="newAsset"><option value="stars">Telegram Stars ⭐</option><option value="ton">TON 💎</option></select></div><div class="form-row"><label>Название кода</label><input class="field" id="newCode" placeholder="GARANT100"></div><div class="form-row"><label>Размер бонуса</label><input class="field" id="newAmount" type="number" min="1" placeholder="100"></div><div class="form-row"><label>Лимит использований</label><input class="field" id="newLimit" type="number" min="1" placeholder="100"></div><div class="form-row"><label>Срок действия</label><input class="field" id="newExpiry" type="date"></div><button class="btn full" onclick="createPromo()">+ Создание промокода</button>
+ <div class="divider"></div><h3>Промокоды</h3><div id="adminPromos"></div><div class="divider"></div><h3>Заявки на пополнение и вывод</h3><div id="adminWalletRequests"></div><div class="divider"></div><h3>Заявки на продажу</h3><div id="adminRequests"></div><button class="btn ghost full" style="margin-top:15px" onclick="adminSignOut()">Выйти</button>
+ </div></div>
+</section>
+</main>
+<nav class="nav"><button class="active" data-go="market"><span>⌂</span>Рынок</button><button data-go="wallet"><span>◈</span>Кошелёк</button><button data-go="sell"><span>＋</span>Продать</button><button data-go="promo"><span>🎁</span>Промо</button><button data-go="profile"><span>◉</span>Профиль</button></nav>
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet" id="sheet"></div></div>
+<script>
+const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();
+const tgUser=tg?.initDataUnsafe?.user, uid=String(tgUser?.id||'local-user'), name=tgUser?.first_name||'Пользователь';
+const $=id=>document.getElementById(id);
+$('avatar').textContent=(name[0]||'U').toUpperCase();$('profileAvatar').textContent=(name[0]||'U').toUpperCase();$('profileName').textContent=name;$('profileId').textContent=tgUser?.id||'Откройте в Telegram';
+const db={
+ get(k,d){try{return JSON.parse(localStorage.getItem('ng2_'+k))??d}catch{return d}},
+ set(k,v){try{localStorage.setItem('ng2_'+k,JSON.stringify(v));return true}catch(e){console.warn('Storage unavailable:',e);return false}}
+};
+let balances=db.get('balances',{}),tonBalances=db.get('tonBalances',{}),bonus=db.get('bonus',{}),promos=db.get('promos',[]),redeemed=db.get('redeemed',[]),history=db.get('history',[]),walletRequests=db.get('walletRequests',[]),sellRequests=db.get('sellRequests',[]),favorites=db.get('favorites',[]),listings=db.get('listings',[
+{id:1,name:'Plush Pepe',creator:'Telegram Gift',price:'12',unit:'TON',cat:'Редкие',emoji:'🐸',art:'a1',desc:'Коллекционный подарок. Цена и наличие подтверждаются продавцом.'},
+{id:2,name:'Durov’s Cap',creator:'Telegram Gift',price:'8',unit:'TON',cat:'Лимитированные',emoji:'🧢',art:'a2',desc:'Коллекционный подарок. Цена и наличие подтверждаются продавцом.'},
+{id:3,name:'Heart Locket',creator:'Telegram Gift',price:'950',unit:'Stars',cat:'Обычные',emoji:'💜',art:'a3',desc:'Коллекционный подарок. Цена и наличие подтверждаются продавцом.'},
+{id:4,name:'Golden Duck',creator:'Telegram Gift',price:'25',unit:'TON',cat:'Редкие',emoji:'🦆',art:'a4',desc:'Коллекционный подарок. Цена и наличие подтверждаются продавцом.'},
+{id:5,name:'Jelly Bunny',creator:'Telegram Gift',price:'620',unit:'Stars',cat:'Новые',emoji:'🐰',art:'a5',desc:'Коллекционный подарок. Цена и наличие подтверждаются продавцом.'},
+{id:6,name:'Magic Potion',creator:'Telegram Gift',price:'5',unit:'TON',cat:'Лимитированные',emoji:'🧪',art:'a6',desc:'Коллекционный подарок. Цена и наличие подтверждаются продавцом.'}
+]);
+let isAdmin=false,activeCat='Все',selectedTopup='stars';
+function persist(){[['balances',balances],['tonBalances',tonBalances],['bonus',bonus],['promos',promos],['redeemed',redeemed],['history',history],['walletRequests',walletRequests],['sellRequests',sellRequests],['favorites',favorites],['listings',listings]].forEach(([k,v])=>db.set(k,v))}
+
+// Дополнительные демонстрационные карточки каталога. Это примеры, не реальные подтверждённые лоты.
+const demoListings = [
+{id:7,name:'Astral Fox',creator:'NFT GARANT • Коллекция',price:'18',unit:'TON',cat:'Редкие',emoji:'🦊',art:'a1',desc:'Стилизованный коллекционный персонаж с анимированным свечением. Демо-объявление, наличие и цена не подтверждены.'},
+{id:8,name:'Moon Bear',creator:'NFT GARANT • Коллекция',price:'720',unit:'Stars',cat:'Новые',emoji:'🐻',art:'a2',desc:'Медвежонок с лунным ореолом. Демо-объявление, наличие и цена не подтверждены.'},
+{id:9,name:'Crystal Crown',creator:'NFT GARANT • Коллекция',price:'32',unit:'TON',cat:'Лимитированные',emoji:'👑',art:'a4',desc:'Корона с сияющими кристаллами. Демо-объявление, наличие и цена не подтверждены.'},
+{id:10,name:'Neon Dragon',creator:'NFT GARANT • Коллекция',price:'1 250',unit:'Stars',cat:'Редкие',emoji:'🐉',art:'a3',desc:'Дракон с неоновыми акцентами. Демо-объявление, наличие и цена не подтверждены.'},
+{id:11,name:'Pixel Rocket',creator:'NFT GARANT • Коллекция',price:'9',unit:'TON',cat:'Обычные',emoji:'🚀',art:'a5',desc:'Ракета в пиксельном стиле. Демо-объявление, наличие и цена не подтверждены.'},
+{id:12,name:'Ruby Heart',creator:'NFT GARANT • Коллекция',price:'880',unit:'Stars',cat:'Лимитированные',emoji:'❤️',art:'a6',desc:'Сердце с рубиновым блеском. Демо-объявление, наличие и цена не подтверждены.'},
+{id:13,name:'Golden Tiger',creator:'NFT GARANT • Коллекция',price:'27',unit:'TON',cat:'Редкие',emoji:'🐯',art:'a4',desc:'Золотой тигр — коллекционный персонаж. Демо-объявление, наличие и цена не подтверждены.'},
+{id:14,name:'Lucky Clover',creator:'NFT GARANT • Коллекция',price:'450',unit:'Stars',cat:'Новые',emoji:'🍀',art:'a5',desc:'Клевер удачи с мягкой анимацией. Демо-объявление, наличие и цена не подтверждены.'},
+{id:15,name:'Cyber Cat',creator:'NFT GARANT • Коллекция',price:'14',unit:'TON',cat:'Лимитированные',emoji:'🐱',art:'a2',desc:'Кибер-кот с сияющим контуром. Демо-объявление, наличие и цена не подтверждены.'},
+{id:16,name:'Starry Balloon',creator:'NFT GARANT • Коллекция',price:'560',unit:'Stars',cat:'Обычные',emoji:'🎈',art:'a3',desc:'Воздушный шар со звёздной пылью. Демо-объявление, наличие и цена не подтверждены.'},
+{id:17,name:'Ice Phoenix',creator:'NFT GARANT • Коллекция',price:'35',unit:'TON',cat:'Редкие',emoji:'🪽',art:'a1',desc:'Феникс в ледяной палитре. Демо-объявление, наличие и цена не подтверждены.'},
+{id:18,name:'Magic Mushroom',creator:'NFT GARANT • Коллекция',price:'690',unit:'Stars',cat:'Новые',emoji:'🍄',art:'a6',desc:'Сказочный гриб с мерцающими деталями. Демо-объявление, наличие и цена не подтверждены.'},
+{id:19,name:'Royal Owl',creator:'NFT GARANT • Коллекция',price:'21',unit:'TON',cat:'Лимитированные',emoji:'🦉',art:'a4',desc:'Сова в королевском стиле. Демо-объявление, наличие и цена не подтверждены.'},
+{id:20,name:'Cherry Soda',creator:'NFT GARANT • Коллекция',price:'390',unit:'Stars',cat:'Обычные',emoji:'🍒',art:'a5',desc:'Вишнёвый напиток в ярком стиле. Демо-объявление, наличие и цена не подтверждены.'},
+{id:21,name:'Galaxy Whale',creator:'NFT GARANT • Коллекция',price:'42',unit:'TON',cat:'Редкие',emoji:'🐳',art:'a2',desc:'Кит с галактическим сиянием. Демо-объявление, наличие и цена не подтверждены.'},
+{id:22,name:'Butterfly Gem',creator:'NFT GARANT • Коллекция',price:'990',unit:'Stars',cat:'Лимитированные',emoji:'🦋',art:'a3',desc:'Бабочка с драгоценным блеском. Демо-объявление, наличие и цена не подтверждены.'},
+{id:23,name:'Jade Turtle',creator:'NFT GARANT • Коллекция',price:'11',unit:'TON',cat:'Обычные',emoji:'🐢',art:'a5',desc:'Черепаха с нефритовым оттенком. Демо-объявление, наличие и цена не подтверждены.'},
+{id:24,name:'Sunflower Charm',creator:'NFT GARANT • Коллекция',price:'520',unit:'Stars',cat:'Новые',emoji:'🌻',art:'a6',desc:'Подвеска-подсолнух. Демо-объявление, наличие и цена не подтверждены.'},
+{id:25,name:'Phantom Mask',creator:'NFT GARANT • Коллекция',price:'29',unit:'TON',cat:'Редкие',emoji:'🎭',art:'a1',desc:'Маска с таинственным свечением. Демо-объявление, наличие и цена не подтверждены.'},
+{id:26,name:'Candy Planet',creator:'NFT GARANT • Коллекция',price:'760',unit:'Stars',cat:'Лимитированные',emoji:'🍭',art:'a2',desc:'Фантазийная конфета в космической тематике. Демо-объявление, наличие и цена не подтверждены.'},
+{id:27,name:'Silver Wolf',creator:'NFT GARANT • Коллекция',price:'24',unit:'TON',cat:'Редкие',emoji:'🐺',art:'a4',desc:'Серебряный волк с холодным свечением. Демо-объявление, наличие и цена не подтверждены.'},
+{id:28,name:'Peach Kitty',creator:'NFT GARANT • Коллекция',price:'430',unit:'Stars',cat:'Обычные',emoji:'🍑',art:'a3',desc:'Милый персиковый персонаж. Демо-объявление, наличие и цена не подтверждены.'},
+{id:29,name:'Emerald Frog',creator:'NFT GARANT • Коллекция',price:'16',unit:'TON',cat:'Новые',emoji:'🐸',art:'a5',desc:'Лягушка с изумрудными деталями. Демо-объявление, наличие и цена не подтверждены.'},
+{id:30,name:'Comet Pendant',creator:'NFT GARANT • Коллекция',price:'1 100',unit:'Stars',cat:'Лимитированные',emoji:'☄️',art:'a6',desc:'Подвеска в форме кометы. Демо-объявление, наличие и цена не подтверждены.'}
+];
+const knownListingIds = new Set(listings.map(x=>Number(x.id)));
+demoListings.forEach(item=>{if(!knownListingIds.has(item.id)) listings.push(item)});
+persist();
+
+function stars(){return balances[uid]||0}function bonusStars(){return bonus[uid]||0}
+function formatTon(value){
+ const n=Number(value||0);
+ if(!Number.isFinite(n)) return '0';
+ return n.toFixed(9).replace(/0+$/,'').replace(/\\.$/,'') || '0';
+}
+function toast(t){$('toast').textContent=t;$('toast').style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$('toast').style.display='none',2800)}
+function updateBalance(){
+ const starBalance=Number(stars())||0, tonBalance=Number(tonBalances[uid])||0;
+ $('topBalance').textContent=starBalance.toLocaleString('ru-RU');
+ $('bigBalance').textContent=starBalance.toLocaleString('ru-RU');
+ $('profileBalance').textContent=starBalance.toLocaleString('ru-RU');
+ $('tonBalance').textContent=formatTon(tonBalance);
+ $('tonEquivalent').textContent=formatTon(starBalance*250/13000)+' TON';
+ $('uzsEquivalent').textContent=Math.round(starBalance*250).toLocaleString('ru-RU')+' сум';
+}
+function go(id){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.go===id));if(id==='wallet')renderWalletHistory();if(id==='sell')renderSellRequests();if(id==='promo')renderBonusHistory();if(id==='withdraw')renderWithdrawHistory();if(id==='admin'&&isAdmin)renderAdmin();window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+document.querySelectorAll('#filters button').forEach(b=>b.addEventListener('click',()=>{activeCat=b.dataset.cat;document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('active',x===b));renderMarket()}));
+function scrollMarket(){document.querySelector('.section-head').scrollIntoView({behavior:'smooth'})}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderMarket(){let q=$('search').value.toLowerCase(),arr=listings.filter(x=>(activeCat==='Все'||x.cat===activeCat)&&(x.name+' '+x.creator).toLowerCase().includes(q));$('resultCount').textContent=arr.length+' объявлений';$('marketGrid').innerHTML=arr.map(x=>`<article class="listing"><div class="art ${x.art}"><span class="tag">${esc(x.cat)}</span><span class="demo-mark">ПРИМЕР</span><button class="heart ${favorites.includes(x.id)?'on':''}" onclick="toggleFav(${x.id},event)">${favorites.includes(x.id)?'♥':'♡'}</button><span class="gift-art">${x.emoji}</span></div><div class="listing-body"><div class="listing-title">${esc(x.name)}</div><div class="creator">${esc(x.creator)}</div><div class="price-row"><div class="price">${esc(x.price)} <small>${x.unit==='TON'?'TON':x.unit==='Stars'?'⭐':'GRAM'}</small></div><button class="open-card" onclick="openDetail(${x.id})">Подробнее</button></div></div></article>`).join('')||'<div class="empty" style="grid-column:1/-1">Объявления не найдены.</div>'}
+function toggleFav(id,e){e.stopPropagation();favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];persist();renderMarket()}
+function openDetail(id){let x=listings.find(y=>y.id===id);if(!x)return;$('sheet').innerHTML=`<div class="art ${x.art}"><span class="gift-art">${x.emoji}</span></div><div class="row"><h2 style="margin:0">${esc(x.name)}</h2><span class="pill">${esc(x.cat)}</span></div><p class="muted">${esc(x.creator)}</p><p>${esc(x.desc)}</p><p class="muted demo-disclaimer">Демонстрационный лот. Реальное наличие и цена должны быть подтверждены продавцом.</p><div class="balance-card"><div class="muted">Цена объявления</div><div class="balance-number">${esc(x.price)} <span style="font-size:17px">${x.unit==='TON'?'TON':'⭐'}</span></div></div><button class="btn full" onclick="closeModal();go('sell');$('giftName').value='${esc(x.name)}'">Заявка на продажу</button><button class="btn ghost full" style="margin-top:8px" onclick="closeModal()">Закрыть</button>`;showModal()}
+function showModal(){$('modal').classList.add('show')}function closeModal(){$('modal').classList.remove('show')}
+function openTopup(type){selectedTopup=type;chosenStars=100;let title=type==='stars'?'Telegram Stars':type==='ton'?'TON':'Gram';let body=type==='stars'?`<div class="package selected" onclick="choosePackage(this,100)"><div class="row"><b>100 Stars</b><b class="price-big">25 000 сум</b></div><small class="muted">Примерный эквивалент: 1,92 TON</small></div><div class="package" onclick="choosePackage(this,250)"><div class="row"><b>250 Stars</b><b class="price-big">62 500 сум</b></div><small class="muted">По тарифу 100 Stars = 25 000 сум</small></div><div class="package" onclick="choosePackage(this,500)"><div class="row"><b>500 Stars</b><b class="price-big">125 000 сум</b></div><small class="muted">По тарифу 100 Stars = 25 000 сум</small></div>`:type==='ton'?`<div class="package"><div class="row"><b>Курс TON</b><b class="price-big">13 000 сум</b></div><small class="muted">Указанный тариф за 1 TON</small></div><div class="form-row"><label>Количество TON</label><input class="field" id="topupAmount" type="number" min="0.1" step="0.1" placeholder="Например: 2"></div><div class="muted" id="topupCalc">Итого: —</div>`:`<div class="package"><b>Заказ через Gram</b><p class="muted">Курс Gram пока не указан. Цена будет подтверждена администратором.</p></div><div class="form-row"><label>Количество Gram</label><input class="field" id="topupAmount" type="number" min="1" placeholder="Количество"></div>`;$('sheet').innerHTML=`<div class="row"><h2 style="margin:0">${title}  — пополнение</h2><button class="smallbtn" onclick="closeModal()">✕</button></div>${body}<div class="form-row"><label>Способ оплаты / комментарий</label><input class="field" id="topupNote" placeholder="TON-кошелёк или комментарий к оплате"></div><button class="btn full" onclick="sendTopup()">Отправить заявку на пополнение</button><p class="notice">Заявка будет отправлена. Баланс изменится только после подтверждения оплаты.</p>`;showModal()}
+let chosenStars=100;
+function choosePackage(el,n){
+ document.querySelectorAll('#sheet .package').forEach(x=>x.classList.remove('selected'));
+ el.classList.add('selected');chosenStars=n;
+}
+function sendTopup(){let amount=selectedTopup==='stars'?chosenStars:Number($('topupAmount')?.value);if(!amount||amount<=0)return toast('Введите количество.');let note=$('topupNote')?.value||'';let r={id:Date.now(),uid,type:selectedTopup,amount,note,status:'Ожидает',date:new Date().toISOString()};walletRequests.push(r);persist();closeModal();toast('Заявка на пополнение отправлена.');renderWalletHistory()}
+function connectAccount(){if(tgUser?.id){$('accountState').textContent='Подключён: '+(tgUser.username?'@'+tgUser.username:name)+' · ID '+tgUser.id;toast('Сессия Telegram обнаружена.')}else{$('accountState').textContent='Определится автоматически при открытии в Telegram';toast('Откройте бота в Telegram.')} }
+function submitWithdraw(){if(!tgUser?.id){toast('Сначала откройте Mini App через Telegram и подключите аккаунт.');return}let type=$('withdrawType').value,amount=Number($('withdrawAmount').value),target=$('withdrawTarget').value.trim();if(!Number.isFinite(amount)||amount<=0||!target)return toast('Укажите корректное количество и данные получателя.');walletRequests.push({id:Date.now(),uid,type:'withdraw-'+type,amount,target,status:'Ожидает',date:new Date().toISOString()});persist();$('withdrawAmount').value='';$('withdrawTarget').value='';renderWithdrawHistory();toast('Заявка на вывод отправлена.')}
+function renderWalletHistory(){let arr=walletRequests.filter(x=>x.uid===uid).slice().reverse();$('walletHistory').innerHTML=arr.length?arr.map(x=>`<div class="list-row row"><span>${x.type.startsWith('withdraw')?'Вывод':'Пополнение'} · ${x.amount} ${x.type.includes('ton')?'TON':x.type.includes('gram')?'Gram':'Stars'}<br><small class="muted">${new Date(x.date).toLocaleDateString('ru-RU')}</small></span><span class="status">${x.status}</span></div>`).join(''):'Операций пока нет.'}
+function renderWithdrawHistory(){let arr=walletRequests.filter(x=>x.uid===uid&&x.type.startsWith('withdraw')).slice().reverse();$('withdrawHistory').innerHTML=arr.length?arr.map(x=>`<div class="list-row row"><span>${x.amount} · ${esc(x.type.replace('withdraw-',''))}</span><span class="status">${x.status}</span></div>`).join(''):'Заявок пока нет.'}
+function normalizeGiftLink(raw){
+ let value=String(raw||'').trim();
+ if(/^t\\.me\\//i.test(value)) value='https://'+value;
+ if(/^telegram\\.me\\//i.test(value)) value='https://'+value;
+ try{
+  const u=new URL(value);
+  if(u.protocol!=='https:')return null;
+  const host=u.hostname.toLowerCase();
+  if(host!=='t.me'&&host!=='telegram.me'&&!host.endsWith('.t.me'))return null;
+  if(!u.pathname||u.pathname==='/')return null;
+  return u.href;
+ }catch{return null}
+}
+function submitListing(){
+ let n=$('giftName').value.trim(),p=Number($('giftPrice').value),link=normalizeGiftLink($('giftLink').value);
+ if(!n||!Number.isFinite(p)||p<=0)return toast('Укажите название подарка и корректную цену.');
+ if(!link)return toast('Укажите ссылку на NFT в формате https://t.me/... или t.me/....');
+ sellRequests.push({id:Date.now(),uid,name:n,price:p,unit:$('priceType').value,link,note:$('giftNote').value.trim(),status:'Новая',date:new Date().toISOString()});
+ persist();$('giftName').value='';$('giftPrice').value='';$('giftLink').value='';$('giftNote').value='';
+ renderSellRequests();toast('Заявка на продажу сохранена.');
+}
+function renderSellRequests(){let mine=sellRequests.filter(x=>x.uid===uid).reverse();$('myListings').innerHTML=mine.length?mine.map(x=>`<div class="list-row row"><span><b>${esc(x.name)}</b><br><small class="muted">${x.price} ${esc(x.unit)}</small><br><small><a href="${esc(x.link||'#')}" target="_blank" rel="noopener" style="color:#ffc21a">Открыть ссылку NFT</a></small></span><span class="status">${x.status}</span></div>`).join(''):'Объявлений пока нет.'}
+function redeem(){
+ let code=$('promoCode').value.trim().toUpperCase(),p=promos.find(x=>x.code===code);
+ if(!p)return toast('Промокод не найден.');
+ if(p.expiry&&new Date(p.expiry+'T23:59:59')<new Date())return toast('Срок действия промокода истёк.');
+ if(p.used>=p.limit)return toast('Лимит промокода исчерпан.');
+ if(redeemed.some(x=>x.code===code&&x.uid===uid))return toast('Вы уже использовали этот код.');
+ let asset=p.asset||'stars';p.used++;
+ if(asset==='ton')tonBalances[uid]=(tonBalances[uid]||0)+p.amount;
+ else balances[uid]=(balances[uid]||0)+p.amount;
+ redeemed.push({code,uid,amount:p.amount,asset,date:new Date().toISOString()});
+ history.push({uid,code,amount:p.amount,asset,date:new Date().toISOString()});
+ persist();updateBalance();renderBonusHistory();$('promoCode').value='';
+ toast(asset==='ton'?'Промокод активирован: +'+p.amount+' TON':'Промокод активирован: +'+p.amount+' Stars');
+}
+function renderBonusHistory(){
+ let arr=history.filter(x=>x.uid===uid).reverse();
+ $('bonusHistory').innerHTML=arr.length?arr.map(x=>`<div class="list-row row"><span>${esc(x.code)}</span><b style="color:var(--green)">+${x.amount} ${x.asset==='ton'?'TON':'⭐'}</b></div>`).join(''):'Истории пока нет.';
+}
+function adminSignIn(){if($('adminPin').value==='2468'){isAdmin=true;$('adminLogin').style.display='none';$('adminDash').style.display='block';renderAdmin();toast('Панель администратора открыта.')}else toast('Неверный PIN.')}
+function adminSignOut(){isAdmin=false;$('adminLogin').style.display='block';$('adminDash').style.display='none';$('adminPin').value=''}
+function createPromo(){
+ let code=$('newCode').value.trim().toUpperCase(),amount=Number($('newAmount').value),limit=Number($('newLimit').value),expiry=$('newExpiry').value,asset=$('newAsset').value;
+ if(!/^[A-Z0-9_-]{3,30}$/.test(code)||amount<=0||limit<1)return toast('Проверьте правильность заполнения полей.');
+ if(promos.some(x=>x.code===code))return toast('Этот код уже существует.');
+ promos.push({code,amount,asset,limit,used:0,expiry});persist();renderAdmin();
+ $('newCode').value='';$('newAmount').value='';$('newLimit').value='';$('newExpiry').value='';
+ toast('Промокод создан.');
+}
+function deletePromo(i){if(confirm('Удалить промокод?')){promos.splice(i,1);persist();renderAdmin()}}
+function setWalletStatus(id,s){
+ const x=walletRequests.find(y=>y.id===id); if(!x) return;
+ const previous=x.status;
+ if(s==='Подтверждено' && previous!=='Подтверждено' && !String(x.type).startsWith('withdraw')){
+   if(x.type==='stars') balances[x.uid]=(Number(balances[x.uid])||0)+Number(x.amount);
+   else if(x.type==='ton') tonBalances[x.uid]=(Number(tonBalances[x.uid])||0)+Number(x.amount);
+   x.creditedAt=new Date().toISOString();
+ }
+ if(s==='Отклонено' && x.creditedAt && !String(x.type).startsWith('withdraw')){
+   if(x.type==='stars') balances[x.uid]=Math.max(0,(Number(balances[x.uid])||0)-Number(x.amount));
+   else if(x.type==='ton') tonBalances[x.uid]=Math.max(0,(Number(tonBalances[x.uid])||0)-Number(x.amount));
+   delete x.creditedAt;
+ }
+ x.status=s;persist();updateBalance();renderAdmin();renderWalletHistory();renderWithdrawHistory();
+}
+function setSellStatus(id,s){let x=sellRequests.find(y=>y.id===id);if(x){x.status=s;persist();renderAdmin();renderSellRequests()}}
+function renderAdmin(){if(!isAdmin)return;$('adminPromos').innerHTML=promos.length?promos.map((p,i)=>`<div class="list-row row"><span><b>${esc(p.code)}</b><br><small class="muted">${p.amount} ${p.asset==='ton'?'TON':'⭐'} · ${p.used}/${p.limit} · ${p.expiry||'Без срока'}</small></span><button class="smallbtn danger" onclick="deletePromo(${i})">Удалить</button></div>`).join(''):'Промокодов пока нет';$('adminWalletRequests').innerHTML=walletRequests.length?walletRequests.slice().reverse().map(x=>`<div class="list-row"><div class="row"><b>${x.type} · ${x.amount}</b><span class="status">${x.status}</span></div><small class="muted">${esc(x.uid)} · ${esc(x.note||x.target||'')}</small><div class="row" style="margin-top:8px"><button class="smallbtn" onclick="setWalletStatus(${x.id},'Подтверждено')">Подтвердить</button><button class="smallbtn danger" onclick="setWalletStatus(${x.id},'Отклонено')">Отклонить</button></div></div>`).join(''):'Заявок пока нет';$('adminRequests').innerHTML=sellRequests.length?sellRequests.slice().reverse().map(x=>`<div class="list-row"><div class="row"><b>${esc(x.name)}</b><span class="status">${x.status}</span></div><small class="muted">${esc(x.uid)} · ${x.price} ${esc(x.unit)}</small><br><a href="${esc(x.link||'#')}" target="_blank" rel="noopener" style="color:#ffc21a;font-size:11px">Открыть ссылку NFT</a><div class="row" style="margin-top:8px"><button class="smallbtn" onclick="setSellStatus(${x.id},'На рассмотрении')">Рассмотреть</button><button class="smallbtn" onclick="setSellStatus(${x.id},'Завершено')">Завершить</button></div></div>`).join(''):'Заявок пока нет'}
+let brandTapCount=0,brandTapTimer=null;
+$('brandSecret').addEventListener('click',()=>{
+ brandTapCount++;
+ clearTimeout(brandTapTimer);
+ brandTapTimer=setTimeout(()=>brandTapCount=0,1800);
+ if(brandTapCount>=5){brandTapCount=0;go('admin');toast('Admin kirish oynasi');}
+});
+updateBalance();renderMarket();renderWalletHistory();renderBonusHistory();renderSellRequests();
+</script></body></html>
